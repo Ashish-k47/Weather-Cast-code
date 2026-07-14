@@ -1,7 +1,7 @@
 const API_KEY = "ADD_YOUR_API_KEY";
 
 const BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
-const DEFAULT_CITY = "London";
+const DEFAULT_CITY = "Kanpur";
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes, per the Phase 3 caching spec
 
 // ---------------------------------------------
