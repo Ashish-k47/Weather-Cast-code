@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather-Cast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-default">
+
+  <!-- ambient animated sky that shifts palette and motion per weather condition -->
+  <div class="sky" aria-hidden="true">
+    <div class="sky-layer sky-layer--back"></div>
+    <div class="sky-layer sky-layer--mid"></div>
+    <div class="sky-layer sky-layer--front"></div>
+  </div>
+
+  <main class="panel">
+    <header class="panel__header">
+      <div class="brand">
+        <span class="brand__mark">WC</span>
+        <h1 class="brand__name">Weather-Cast</h1>
+      </div>
+
+      <form class="search" id="searchForm">
+        <label for="cityInput" class="sr-only">City name</label>
+        <input
+          type="text"
+          id="cityInput"
+          class="search__input"
+          placeholder="Search a city…"
+          autocomplete="off"
+        >
+        <button type="submit" class="search__btn">Search</button>
+        <button type="button" class="search__geo" id="geoBtn" title="Use my location" aria-label="Use my location">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21c-4.5-4.2-7-7.7-7-11a7 7 0 0 1 14 0c0 3.3-2.5 6.8-7 11z"></path>
+            <circle cx="12" cy="10" r="2.5"></circle>
+          </svg>
+        </button>
+      </form>
+    </header>
+
+    <section class="readout" id="readout" aria-live="polite">
+
+      <div class="readout__state readout__state--loading" id="loadingState">
+        <div class="spinner"></div>
+        <p>Reading the sky…</p>
+      </div>
+
+      <div class="readout__state readout__state--error" id="errorState" hidden>
+        <p id="errorMessage">City not found. Please try again.</p>
+      </div>
+
+      <div class="readout__state readout__state--data" id="dataState" hidden>
+        <div class="readout__primary">
+          <img id="weatherIcon" class="readout__icon" src="" alt="">
+          <div class="readout__temp-block">
+            <span class="readout__temp" id="temp">--°</span>
+            <span class="readout__condition" id="condition">--</span>
+          </div>
+        </div>
+
+        <div class="readout__meta">
+          <p class="readout__place" id="placeName">--</p>
+          <p class="readout__updated" id="updatedAt"></p>
+        </div>
+
+        <div class="gauges">
+          <div class="gauge">
+            <span class="gauge__label">Feels like</span>
+            <span class="gauge__value" id="feelsLike">--°</span>
+          </div>
+          <div class="gauge">
+            <span class="gauge__label">Humidity</span>
+            <span class="gauge__value" id="humidity">--%</span>
+          </div>
+          <div class="gauge">
+            <span class="gauge__label">Wind</span>
+            <span class="gauge__value" id="wind">-- m/s</span>
+          </div>
+          <div class="gauge">
+            <span class="gauge__label">Pressure</span>
+            <span class="gauge__value" id="pressure">-- hPa</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="panel__footer">
+      <p>Data via OpenWeatherMap. Results are cached for 10 minutes to save API calls.</p>
+    </footer>
+  </main>
+
+<script src="script.js"></script>
+</body>
+</html>
